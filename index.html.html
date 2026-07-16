@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Atok — Discover the Highest Blossoms of Benguet</title>
+<meta name="description" content="Explore Atok, Benguet: flower farms, mountain viewpoints, homestays, restaurants, and travel guides for the Philippines' highland escape along the Halsema Highway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#1f3b2c; --pine-deep:#122619; --sage:#4f7a5c;
+    --mist:#f7f5ee; --mist-dim:#ece6d6;
+    --sky:#4d7ea8; --sky-deep:#33587a;
+    --clay:#b5502a; --gold:#d9a441; --sakura:#e39aab;
+    --ink:#20261d; --line:rgba(32,38,29,0.13);
+    --glass-bg:rgba(255,255,255,0.55); --glass-brd:rgba(255,255,255,0.7);
+    --radius:18px;
+  }
+  [data-theme="dark"]{
+    --mist:#182119; --mist-dim:#101812;
+    --ink:#eee9db; --line:rgba(238,233,219,0.14);
+    --glass-bg:rgba(20,30,22,0.55); --glass-brd:rgba(238,233,219,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--mist); color:var(--ink);
+    font-family:'Work Sans',sans-serif; line-height:1.6;
+    overflow-x:hidden; transition:background .3s ease, color .3s ease;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 32px;}
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--pine); color:#fff; padding:10px 16px; z-index:999;}
+  .skip-link:focus{left:10px; top:10px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    background:var(--glass-bg); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--glass-brd);
+    transition:background .3s ease;
+  }
+  .nav-inner{max-width:1200px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .nav-brand{display:flex; align-items:center; gap:10px; font-weight:600; font-size:1.15rem;}
+  .nav-links{display:flex; gap:22px; font-size:0.82rem; letter-spacing:0.02em; text-transform:uppercase; flex-wrap:wrap;}
+  .nav-links a{text-decoration:none; position:relative; padding-bottom:3px; opacity:0.85;}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--clay);transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:10px;}
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+    background:var(--glass-bg); display:flex; align-items:center; justify-content:center;
+  }
+  .icon-btn svg{width:18px; height:18px;}
+  .menu-toggle{display:none;}
+  @media (max-width:980px){
+    .nav-links{display:none;}
+    .menu-toggle{display:flex;}
+  }
+
+  /* ---------- HERO SLIDESHOW ---------- */
+  header.hero{position:relative; min-height:100vh; display:flex; align-items:flex-end; color:#f7f5ee; overflow:hidden;}
+  .slide{position:absolute; inset:0; opacity:0; transition:opacity 1.6s ease;}
+  .slide.active{opacity:1;}
+  .slide img{width:100%; height:100%; object-fit:cover;}
+  .hero-scrim{position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,38,25,0.2) 0%, rgba(18,38,25,0.35) 45%, rgba(12,24,16,0.92) 100%); z-index:2;}
+  .hero-content{position:relative; z-index:3; width:100%; padding:0 32px 96px; max-width:1200px; margin:0 auto;}
+  .eyebrow{font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--sakura); margin-bottom:20px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{content:''; width:32px; height:1px; background:var(--sakura);}
+  h1.hero-title{font-size:clamp(2.4rem,6.6vw,5rem); line-height:1.02; font-weight:600; max-width:780px; opacity:0; animation:fadeUp 1s ease .2s forwards;}
+  .hero-title .accent{color:var(--gold); font-style:italic; font-weight:500;}
+  .hero-sub{margin-top:22px; max-width:520px; font-size:1.05rem; font-weight:300; color:rgba(247,245,238,0.85); opacity:0; animation:fadeUp 1s ease .45s forwards;}
+  .hero-btns{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; opacity:0; animation:fadeUp 1s ease .7s forwards;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);}}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:100px;
+    font-size:0.85rem; font-weight:600; letter-spacing:0.02em; text-decoration:none; border:1px solid transparent;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--clay); color:#fff;}
+  .btn-ghost{background:rgba(247,245,238,0.12); color:#f7f5ee; border-color:rgba(247,245,238,0.4); backdrop-filter:blur(6px);}
+  .btn-sky{background:var(--sky); color:#fff;}
+  .btn-outline{background:transparent; border-color:var(--line); color:var(--ink);}
+  .slide-dots{position:absolute; z-index:3; right:32px; bottom:36px; display:flex; gap:8px;}
+  .slide-dots button{width:8px; height:8px; border-radius:50%; border:none; background:rgba(247,245,238,0.4);}
+  .slide-dots button.active{background:var(--gold); width:22px; border-radius:6px;}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:110px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{color:var(--clay);}
+  .section-head .eyebrow::before{background:var(--clay);}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.7rem); font-weight:600; margin-bottom:14px;}
+  .section-head p{color:var(--ink); opacity:0.72; font-size:1.02rem;}
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ---------- GLASS CARD BASE ---------- */
+  .glass{
+    background:var(--glass-bg); border:1px solid var(--glass-brd); backdrop-filter:blur(10px);
+    border-radius:var(--radius); box-shadow:0 20px 45px -25px rgba(20,30,20,0.35);
+  }
+
+  /* ---------- FILTER CHIPS ---------- */
+  .chip-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:40px;}
+  .chip{
+    padding:9px 18px; border-radius:100px; border:1px solid var(--line); background:transparent;
+    font-size:0.8rem; letter-spacing:0.02em; color:var(--ink); opacity:0.75; transition:all .2s ease;
+  }
+  .chip.active{background:var(--pine); color:#fff; border-color:var(--pine); opacity:1;}
+  [data-theme="dark"] .chip.active{background:var(--sage);}
+
+  /* ---------- DESTINATIONS ---------- */
+  .dest-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .dest-card{overflow:hidden; display:flex; flex-direction:column; transition:transform .3s ease;}
+  .dest-card:hover{transform:translateY(-6px);}
+  .dest-photo{position:relative; aspect-ratio:4/3; overflow:hidden;}
+  .dest-photo img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .dest-card:hover .dest-photo img{transform:scale(1.07);}
+  .fav-btn{
+    position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%;
+    background:rgba(255,255,255,0.85); border:none; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  }
+  .fav-btn svg{width:17px; height:17px; fill:none; stroke:var(--clay); stroke-width:2; transition:fill .2s ease;}
+  .fav-btn.active svg{fill:var(--clay);}
+  .dest-body{padding:22px 22px 24px; flex:1; display:flex; flex-direction:column;}
+  .dest-card h3{font-size:1.15rem; font-weight:600; margin-bottom:8px;}
+  .dest-card p.desc{font-size:0.89rem; opacity:0.75; margin-bottom:14px;}
+  .meta-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
+  .tag{font-size:0.65rem; text-transform:uppercase; letter-spacing:0.05em; padding:5px 10px; border:1px solid var(--line); border-radius:100px; opacity:0.8;}
+  .info-line{font-size:0.8rem; opacity:0.7; display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--line);}
+  details{margin-top:12px;}
+  details summary{cursor:pointer; font-size:0.82rem; font-weight:600; color:var(--sky-deep); list-style:none;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary::after{content:'  ↓ Learn more';}
+  details[open] summary::after{content:'  ↑ Show less';}
+  details p{font-size:0.85rem; opacity:0.75; margin-top:10px;}
+  .card-actions{display:flex; gap:8px; margin-top:14px;}
+  .card-actions a{flex:1; text-align:center; font-size:0.76rem; padding:9px 10px; border-radius:100px;}
+
+  /* ---------- ACTIVITIES ---------- */
+  .act-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .act-card{padding:26px 22px;}
+  .act-icon{width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+  .act-icon svg{width:22px; height:22px; stroke:#fff; fill:none; stroke-width:1.8;}
+  .act-card h3{font-size:1.02rem; font-weight:600; margin-bottom:6px;}
+  .act-card .sub{font-size:0.82rem; opacity:0.7; margin-bottom:14px;}
+  .act-facts{display:flex; flex-wrap:wrap; gap:6px;}
+  .act-facts span{font-size:0.66rem; padding:4px 9px; border-radius:100px; border:1px solid var(--line); opacity:0.75;}
+
+  /* ---------- RESTAURANTS / HOTELS ---------- */
+  .row-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .biz-card{padding:24px;}
+  .biz-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; gap:10px;}
+  .biz-card h3{font-size:1.05rem; font-weight:600;}
+  .badge{font-size:0.64rem; text-transform:uppercase; letter-spacing:0.05em; padding:4px 9px; border-radius:100px; background:var(--sage); color:#fff; white-space:nowrap;}
+  .biz-card p{font-size:0.86rem; opacity:0.75; margin-bottom:12px;}
+  .biz-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
+
+  /* ---------- TRAVEL GUIDE ---------- */
+  .guide{background:var(--pine-deep); color:#f2efe4;}
+  .guide .section-head .eyebrow{color:var(--gold);}
+  .guide .section-head .eyebrow::before{background:var(--gold);}
+  .guide .section-head p{color:rgba(242,239,228,0.7);}
+  .tabs{display:flex; gap:10px; margin-bottom:28px; flex-wrap:wrap;}
+  .tab-btn{padding:10px 20px; border-radius:100px; border:1px solid rgba(242,239,228,0.25); background:transparent; color:#f2efe4; font-size:0.82rem; opacity:0.7;}
+  .tab-btn.active{background:rgba(242,239,228,0.14); opacity:1; border-color:rgba(242,239,228,0.5);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .route-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .route-card{background:rgba(242,239,228,0.06); border:1px solid rgba(242,239,228,0.14); border-radius:var(--radius); padding:22px;}
+  .route-card h4{font-size:0.95rem; margin-bottom:10px; color:var(--gold);}
+  .route-card p{font-size:0.85rem; opacity:0.8;}
+
+  .calc-box{background:rgba(242,239,228,0.06); border:1px solid rgba(242,239,228,0.14); border-radius:var(--radius); padding:30px; max-width:640px;}
+  .calc-row{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px;}
+  .calc-row label{font-size:0.85rem; opacity:0.85;}
+  .calc-row input, .calc-row select{
+    background:rgba(242,239,228,0.1); border:1px solid rgba(242,239,228,0.3); color:#f2efe4;
+    border-radius:8px; padding:8px 12px; font-size:0.85rem; width:150px;
+  }
+  .calc-total{margin-top:22px; padding-top:18px; border-top:1px solid rgba(242,239,228,0.2); display:flex; justify-content:space-between; align-items:baseline;}
+  .calc-total .amt{font-family:'Fraunces',serif; font-size:2rem; color:var(--gold);}
+  .calc-note{font-size:0.74rem; opacity:0.55; margin-top:10px;}
+
+  .weather-box{display:flex; gap:26px; align-items:center; background:rgba(242,239,228,0.06); border:1px solid rgba(242,239,228,0.14); border-radius:var(--radius); padding:26px; max-width:640px;}
+  .weather-temp{font-family:'Fraunces',serif; font-size:2.8rem; color:var(--gold);}
+  .weather-icon{width:46px; height:46px; stroke:var(--gold); fill:none; stroke-width:1.6;}
+  .month-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+  .month-cell{background:rgba(242,239,228,0.06); border:1px solid rgba(242,239,228,0.14); border-radius:10px; padding:14px 10px; text-align:center;}
+  .month-cell.peak{border-color:var(--gold); background:rgba(217,164,65,0.14);}
+  .month-cell .m{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.65;}
+  .month-cell .d{font-size:0.72rem; margin-top:6px; opacity:0.85;}
+  .tip-list{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .tip-list .tcard{background:rgba(242,239,228,0.06); border:1px solid rgba(242,239,228,0.14); border-radius:var(--radius); padding:20px;}
+  .tip-list h4{font-size:0.9rem; margin-bottom:8px; color:var(--gold);}
+  .tip-list p{font-size:0.83rem; opacity:0.8;}
+
+  /* ---------- MAP ---------- */
+  .map-frame{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:0 20px 45px -25px rgba(20,30,20,0.35);}
+  .map-frame iframe{width:100%; height:440px; border:0; display:block;}
+
+  /* ---------- GALLERY ---------- */
+  .masonry{columns:4 220px; column-gap:14px;}
+  .masonry figure{break-inside:avoid; margin-bottom:14px; border-radius:14px; overflow:hidden; cursor:pointer; position:relative;}
+  .masonry img{width:100%; display:block; transition:transform .4s ease;}
+  .masonry figure:hover img{transform:scale(1.05);}
+  .lightbox{position:fixed; inset:0; background:rgba(10,16,11,0.94); z-index:500; display:none; align-items:center; justify-content:center; padding:40px;}
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:90vw; max-height:82vh; border-radius:10px;}
+  .lightbox-close{position:absolute; top:24px; right:32px; color:#fff; font-size:1.6rem; background:none; border:none;}
+  .lightbox-cap{position:absolute; bottom:30px; left:0; right:0; text-align:center; color:#f2efe4; font-size:0.85rem; opacity:0.75;}
+
+  /* ---------- EVENTS ---------- */
+  .events-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .event-card{padding:26px; position:relative; overflow:hidden;}
+  .event-when{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--clay); margin-bottom:10px;}
+  .event-card h3{font-size:1.05rem; font-weight:600; margin-bottom:8px;}
+  .event-card p{font-size:0.86rem; opacity:0.75;}
+
+  /* ---------- SENTIMENT / BLOG ---------- */
+  .sentiment-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .sentiment-card{padding:26px;}
+  .stars{color:var(--gold); font-size:0.9rem; margin-bottom:12px;}
+  .sentiment-card p{font-size:0.88rem; opacity:0.8; font-style:italic;}
+  .sentiment-src{font-size:0.72rem; opacity:0.55; margin-top:12px;}
+
+  .blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .blog-card{overflow:hidden;}
+  .blog-photo{aspect-ratio:16/10; overflow:hidden;}
+  .blog-photo img{width:100%; height:100%; object-fit:cover;}
+  .blog-body{padding:20px 22px 24px;}
+  .blog-body .cat{font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--sky-deep); margin-bottom:8px; display:block;}
+  .blog-body h3{font-size:1rem; font-weight:600; margin-bottom:8px;}
+  .blog-body p{font-size:0.85rem; opacity:0.72;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  .contact-form{display:flex; flex-direction:column; gap:14px;}
+  .contact-form input, .contact-form textarea{
+    padding:13px 16px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--ink); font-family:inherit; font-size:0.9rem;
+  }
+  .contact-form textarea{min-height:110px; resize:vertical;}
+  .contact-info .fact{padding:16px 0; border-top:1px solid var(--line);}
+  .contact-info .fact:last-child{border-bottom:1px solid var(--line);}
+  .contact-info .fk{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.55; margin-bottom:4px;}
+  .contact-info .fv{font-size:0.95rem;}
+
+  footer{background:var(--pine-deep); color:rgba(242,239,228,0.6); padding:60px 32px 30px; font-size:0.85rem;}
+  .footer-grid{max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px;}
+  .footer-grid h5{color:#f2efe4; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px; font-family:'Work Sans',sans-serif; font-weight:600;}
+  .footer-grid ul{list-style:none; display:flex; flex-direction:column; gap:9px; font-size:0.85rem;}
+  .footer-grid a{text-decoration:none; opacity:0.8;}
+  .footer-bottom{max-width:1200px; margin:0 auto; border-top:1px solid rgba(242,239,228,0.14); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.76rem; opacity:0.55;}
+  .photo-credits{max-width:1200px; margin:16px auto 0; font-size:0.68rem; line-height:1.8; opacity:0.4;}
+  .photo-credits a{opacity:1;}
+
+  /* ---------- BACK TO TOP ---------- */
+  #toTop{
+    position:fixed; bottom:26px; right:26px; z-index:150; width:46px; height:46px; border-radius:50%;
+    background:var(--pine); color:#fff; border:none; display:none; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,0.25);
+  }
+  #toTop.show{display:flex;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .dest-grid{grid-template-columns:repeat(2,1fr);}
+    .act-grid{grid-template-columns:repeat(2,1fr);}
+    .row-grid{grid-template-columns:repeat(2,1fr);}
+    .route-grid{grid-template-columns:1fr;}
+    .events-grid, .sentiment-grid, .blog-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .month-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width:640px){
+    .dest-grid, .act-grid, .row-grid{grid-template-columns:1fr;}
+    section{padding:72px 0;}
+    .masonry{columns:2 160px;}
+    .calc-row{flex-direction:column; align-items:flex-start;}
+    .calc-row input, .calc-row select{width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} .reveal{opacity:1; transform:none;}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 2 L23 22 L3 22 Z" fill="#1f3b2c"/>
+        <path d="M13 8 L19 22 L7 22 Z" fill="#e39aab"/>
+      </svg>
+      Explore Atok
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#activities">Activities</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#stay">Hotels & Homestays</a>
+      <a href="#guide">Travel Guide</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero" id="home">
+  <div class="slide active"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Northern_Blossom_Flower_Farm,_Atok,_Benguet.jpg" alt="Flower rows at Northern Blossom Flower Farm, Atok"></div>
+  <div class="slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halsema_Highway,_Sayangan,_Atok,_Benguet.jpg" alt="Halsema Highway winding through Sayangan, Atok"></div>
+  <div class="slide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_atok.JPG" alt="Sunset over the mountains of Atok, Benguet"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Cordillera Administrative Region · Benguet Province</div>
+    <h1 class="hero-title">Explore the beauty of <span class="accent">Atok</span>, Benguet</h1>
+    <p class="hero-sub">Discover breathtaking flower gardens, misty mountain viewpoints, cool-climate adventures, and unforgettable highland hospitality — two hours north of Baguio.</p>
+    <div class="hero-btns">
+      <a href="#destinations" class="btn btn-primary">Explore Destinations</a>
+      <a href="#guide" class="btn btn-ghost">Plan Your Trip</a>
+    </div>
+  </div>
+  <div class="slide-dots">
+    <button class="active" data-i="0" aria-label="Slide 1"></button>
+    <button data-i="1" aria-label="Slide 2"></button>
+    <button data-i="2" aria-label="Slide 3"></button>
+  </div>
+</header>
+
+<!-- ================= DESTINATIONS ================= -->
+<section id="destinations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Where to Go</div>
+      <h2>Tourist Destinations</h2>
+      <p>Filter by what you're after — flowers, hikes, free stops, or family-friendly spots — then tap a card to learn more.</p>
+    </div>
+    <div class="chip-row reveal" id="destFilters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="flower">Flower Garden</button>
+      <button class="chip" data-filter="nature">Nature</button>
+      <button class="chip" data-filter="hiking">Hiking</button>
+      <button class="chip" data-filter="family">Family Friendly</button>
+      <button class="chip" data-filter="free">Free Attractions</button>
+    </div>
+
+    <div class="dest-grid" id="destGrid">
+
+      <article class="dest-card glass reveal" data-cat="flower family" data-id="northern-blossom">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shots_at_Northern_Blossom_Flower_Farm_in_Atok,_Benguet_17.jpg" alt="Northern Blossom Flower Farm rows">
+          <button class="fav-btn" data-fav="northern-blossom" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Northern Blossom Flower Farm</h3>
+          <p class="desc">Atok's best-known attraction — hillside rows of seasonal blooms often likened to a mini tulip field.</p>
+          <div class="meta-row"><span class="tag">Flower Farm</span><span class="tag">Photo Spot</span></div>
+          <div class="info-line"><span>Entrance Fee</span><span>₱250 (adult)</span></div>
+          <div class="info-line"><span>Hours</span><span>Mon–Sat, 6am–4:30pm</span></div>
+          <div class="info-line"><span>Best Time</span><span>Early morning</span></div>
+          <details><summary></summary><p>Entrance includes a guide plus complimentary coffee and bread. Sunblock recommended even in cool weather — high altitude means stronger UV.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Northern+Blossom+Flower+Farm+Atok+Benguet" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dest-card glass reveal" data-cat="flower free" data-id="sakura-park">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_atok.JPG" alt="Sunset near Sakura Park, Atok">
+          <button class="fav-btn" data-fav="sakura-park" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Sakura Park</h3>
+          <p class="desc">Cherry trees gifted by Japan's Kochi Prefecture in 2016 to mark 40 years of friendship with Benguet.</p>
+          <div class="meta-row"><span class="tag">Free Entry</span><span class="tag">Seasonal</span></div>
+          <div class="info-line"><span>Entrance Fee</span><span>Free (with Haight's)</span></div>
+          <div class="info-line"><span>Hours</span><span>Daily, 8am–5pm</span></div>
+          <div class="info-line"><span>Best Time</span><span>Feb–March bloom</span></div>
+          <details><summary></summary><p>Bloom timing shifts year to year with weather, and lasts only a week or two — check the Haight's Place Facebook page before the trip.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Sakura+Park+Paoay+Atok+Benguet" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dest-card glass reveal" data-cat="flower family" data-id="haights">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Succulents_in_display_at_Atok_Benguet,_June_2023.jpg" alt="Flowering plants on display in Atok">
+          <button class="fav-btn" data-fav="haights" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Haight's Place</h3>
+          <p class="desc">A family-run flower garden next to Sakura Park, with snapdragons, alstroemeria, cosmos, and built-in photo spots.</p>
+          <div class="meta-row"><span class="tag">Flower Farm</span><span class="tag">Cabins</span></div>
+          <div class="info-line"><span>Entrance Fee</span><span>₱150 (adult)</span></div>
+          <div class="info-line"><span>Hours</span><span>Daily, 8am–5pm</span></div>
+          <div class="info-line"><span>Best Time</span><span>Morning, dry season</span></div>
+          <details><summary></summary><p>Founded by an American war veteran turned farmer; his descendants still run it. Entrance covers Sakura Park next door plus environmental fees.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Haight%27s+Place+Atok+Benguet" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dest-card glass reveal" data-cat="free family" data-id="highest-point">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halsema_Highway_Highest_Point_marker_(Atok,_Benguet;_12-03-2022).jpg" alt="Highest Point marker along Halsema Highway">
+          <button class="fav-btn" data-fav="highest-point" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Highest Point Marker</h3>
+          <p class="desc">At roughly 2,255m, this spot held the record for highest point on the Philippine highway system from WWII until 2019.</p>
+          <div class="meta-row"><span class="tag">Viewpoint</span><span class="tag">Roadside</span></div>
+          <div class="info-line"><span>Entrance Fee</span><span>Free</span></div>
+          <div class="info-line"><span>Hours</span><span>Always open</span></div>
+          <div class="info-line"><span>Best Time</span><span>Sunrise / clear days</span></div>
+          <details><summary></summary><p>The record now belongs to a point in Tinoc, Ifugao, but the mountain views and old signage still draw plenty of photo stops.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Halsema+Highway+Highest+Point+Atok+Benguet" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dest-card glass reveal" data-cat="free nature" data-id="half-tunnel">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halsema_Highway_Atok_Half-tunnel_(Atok,_Benguet;_12-03-2022).jpg" alt="Natumpukan Half Tunnel along Halsema Highway">
+          <button class="fav-btn" data-fav="half-tunnel" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Natumpukan Half Tunnel</h3>
+          <p class="desc">A short tunnel carved into a boulder after a typhoon washed out the original road — now a roadside landmark.</p>
+          <div class="meta-row"><span class="tag">Landmark</span><span class="tag">Free Entry</span></div>
+          <div class="info-line"><span>Entrance Fee</span><span>Free</span></div>
+          <div class="info-line"><span>Hours</span><span>Always open</span></div>
+          <div class="info-line"><span>Best Time</span><span>Anytime, en route</span></div>
+          <details><summary></summary><p>Just before the Municipal Hall and Tourist Center — there's a small rest stop with shops nearby for photo breaks.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Natumpukan+Half+Tunnel+Atok+Benguet" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dest-card glass reveal" data-cat="hiking nature" data-id="mt-timbak">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Timbak_(Kabayan,_Benguet;_12-03-2022).jpg" alt="Mount Timbak in the Cordillera range">
+          <button class="fav-btn" data-fav="mt-timbak" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Mount Timbak</h3>
+          <p class="desc">Luzon's third-highest peak at 2,717m, with a manageable 1–2 hour trek and sunrise views across the farmland.</p>
+          <div class="meta-row"><span class="tag">Hike</span><span class="tag">Sunrise</span></div>
+          <div class="info-line"><span>Jump-off</span><span>Km 55, Halsema Hwy</span></div>
+          <div class="info-line"><span>Hours</span><span>Mon–Sat, 6:30am–4:30pm</span></div>
+          <div class="info-line"><span>Best Time</span><span>Dec–May, dry season</span></div>
+          <details><summary></summary><p>Also called Mt. Singakalsa. The paved trail passes cabbage terraces and the Timbak mummy caves before reaching the summit crosses.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Mount+Timbak+Atok+Benguet" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dest-card glass reveal" data-cat="nature free" data-id="osukan">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kabayan_mountains_from_Halsema_highest_point_(Kabayan,_Benguet;_12-03-2022).jpg" alt="Cordillera mountains from the Halsema Highway">
+          <button class="fav-btn" data-fav="osukan" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Osukan Spanish Trail</h3>
+          <p class="desc">A historic footpath to Kapangan lined with old stone bridges and walls from the Spanish colonial period.</p>
+          <div class="meta-row"><span class="tag">History</span><span class="tag">Trail</span></div>
+          <div class="info-line"><span>Entrance Fee</span><span>Free (guide advised)</span></div>
+          <div class="info-line"><span>Hours</span><span>Daylight hours</span></div>
+          <div class="info-line"><span>Best Time</span><span>Dry season mornings</span></div>
+          <details><summary></summary><p>A quieter, history-focused walk away from the flower-farm crowds — arrange a local guide at the Tourism Office first.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Atok+Benguet+Tourism+Office" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dest-card glass reveal" data-cat="family free" data-id="municipal-hall">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/New_Atok_Municipal_Hall,_Benguet,_June_2023.jpg" alt="Atok Municipal Hall">
+          <button class="fav-btn" data-fav="municipal-hall" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Atok Municipal Park & Town Proper</h3>
+          <p class="desc">Sayangan town center, home to the Municipal Hall, parish church, and the Tourist Information Office.</p>
+          <div class="meta-row"><span class="tag">Town Center</span><span class="tag">Free Entry</span></div>
+          <div class="info-line"><span>Entrance Fee</span><span>Free</span></div>
+          <div class="info-line"><span>Hours</span><span>Office hours weekdays</span></div>
+          <div class="info-line"><span>Best Time</span><span>Start of your trip</span></div>
+          <details><summary></summary><p>Register here first — Atok's "No Guide, No Tour" policy applies at several nearby attractions.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Atok+Municipal+Hall+Benguet" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dest-card glass reveal" data-cat="nature family" data-id="vegetable-terraces">
+        <div class="dest-photo">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halsema_Highway,_Sayangan,_Atok,_Benguet.jpg" alt="Terraced farms along the Halsema Highway">
+          <button class="fav-btn" data-fav="vegetable-terraces" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></button>
+        </div>
+        <div class="dest-body">
+          <h3>Atok Vegetable Terraces</h3>
+          <p class="desc">The high-altitude farms supplying much of the region's cabbage, carrots, and strawberries.</p>
+          <div class="meta-row"><span class="tag">Agri-Tourism</span></div>
+          <div class="info-line"><span>Entrance Fee</span><span>Varies by farm</span></div>
+          <div class="info-line"><span>Hours</span><span>Daylight hours</span></div>
+          <div class="info-line"><span>Best Time</span><span>Harvest season</span></div>
+          <details><summary></summary><p>Some farms welcome walk-throughs and short harvest experiences — ask your guide which are open to visitors that day.</p></details>
+          <div class="card-actions">
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Atok+Benguet+vegetable+farms" target="_blank" rel="noopener">Maps</a>
+            <a class="btn btn-sky" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACTIVITIES ================= -->
+<section id="activities" style="background:var(--mist-dim);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get Outside</div>
+      <h2>Outdoor Activities</h2>
+      <p>Atok's elevation and open farmland make it a natural fit for slow mornings and easy adventure.</p>
+    </div>
+    <div class="act-grid">
+      <div class="act-card glass reveal">
+        <div class="act-icon" style="background:var(--pine);"><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 7 3-5 5 9H3z"/></svg></div>
+        <h3>Hiking</h3>
+        <div class="sub">Mt. Timbak, Mt. Olis</div>
+        <div class="act-facts"><span>Easy–Moderate</span><span>1–3 hrs</span><span>All ages</span></div>
+      </div>
+      <div class="act-card glass reveal">
+        <div class="act-icon" style="background:var(--clay);"><svg viewBox="0 0 24 24"><path d="M4 20l8-14 8 14H4z"/><path d="M9 20l3-6 3 6"/></svg></div>
+        <h3>Camping</h3>
+        <div class="sub">Haight's Place grounds</div>
+        <div class="act-facts"><span>Easy</span><span>Overnight</span><span>Families</span></div>
+      </div>
+      <div class="act-card glass reveal">
+        <div class="act-icon" style="background:var(--gold);"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
+        <h3>Sunrise Viewing</h3>
+        <div class="sub">Highest Point, Mt. Timbak</div>
+        <div class="act-facts"><span>Easy</span><span>~1 hr</span><span>All ages</span></div>
+      </div>
+      <div class="act-card glass reveal">
+        <div class="act-icon" style="background:var(--sky);"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg></div>
+        <h3>Photography</h3>
+        <div class="sub">Flower farms, viewpoints</div>
+        <div class="act-facts"><span>Any level</span><span>Flexible</span><span>All ages</span></div>
+      </div>
+      <div class="act-card glass reveal">
+        <div class="act-icon" style="background:var(--sage);"><svg viewBox="0 0 24 24"><path d="M12 2C8 6 6 9 6 13a6 6 0 0012 0c0-4-2-7-6-11z"/></svg></div>
+        <h3>Vegetable Farm Tours</h3>
+        <div class="sub">Local terraces</div>
+        <div class="act-facts"><span>Easy</span><span>30–60 min</span><span>Families</span></div>
+      </div>
+      <div class="act-card glass reveal">
+        <div class="act-icon" style="background:var(--pine);"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V10l6-5 6 5v8"/></svg></div>
+        <h3>Picnic Areas</h3>
+        <div class="sub">Sakura Park, farm grounds</div>
+        <div class="act-facts"><span>Easy</span><span>Flexible</span><span>Families</span></div>
+      </div>
+      <div class="act-card glass reveal">
+        <div class="act-icon" style="background:var(--clay);"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 15-6 18 0-3 6-15 6-18 0z"/><circle cx="12" cy="12" r="2.4"/></svg></div>
+        <h3>Nature Walks</h3>
+        <div class="sub">Osukan Spanish Trail</div>
+        <div class="act-facts"><span>Easy</span><span>1–2 hrs</span><span>All ages</span></div>
+      </div>
+      <div class="act-card glass reveal">
+        <div class="act-icon" style="background:var(--sky);"><svg viewBox="0 0 24 24"><path d="M12 3v3M4 12H1M23 12h-3M12 21v-3M6 6l1.5 1.5M18 6l-1.5 1.5M6 18l1.5-1.5M18 18l-1.5-1.5"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Stargazing</h3>
+        <div class="sub">Clear highland skies</div>
+        <div class="act-facts"><span>Easy</span><span>Evening</span><span>All ages</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESTAURANTS ================= -->
+<section id="restaurants">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Where to Eat</div>
+      <h2>Restaurants & Cafes</h2>
+      <p>Roadside eateries and farm cafes along the Halsema Highway — simple, filling, and mountain-priced.</p>
+    </div>
+    <div class="row-grid">
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Loyung's Restaurant</h3><span class="badge">Local Favorite</span></div>
+        <p>A popular roadside stop between the Half Tunnel and Northern Blossom — hearty Filipino dishes in generous servings.</p>
+        <div class="biz-tags"><span class="tag">Filipino</span><span class="tag">Budget Meals</span></div>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Cool Jack's & Samantha's</h3><span class="badge">Family Friendly</span></div>
+        <p>Casual family dining serving local comfort food from breakfast through dinner, with generous portions.</p>
+        <div class="biz-tags"><span class="tag">Local Cuisine</span><span class="tag">Family Restaurant</span></div>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Northern Blossom Cafe</h3><span class="badge">Scenic View</span></div>
+        <p>On-site cafe at the flower farm — coffee and light meals with a hillside garden backdrop.</p>
+        <div class="biz-tags"><span class="tag">Coffee Shop</span><span class="tag">Farm Cafe</span></div>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Leona's Eatery</h3><span class="badge">Budget</span></div>
+        <p>Simple carinderia-style meals near Northern Blossom, popular with day-trippers on a budget.</p>
+        <div class="biz-tags"><span class="tag">Filipino</span><span class="tag">Budget Meals</span></div>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Ivory's Restaurant</h3><span class="badge">Local Favorite</span></div>
+        <p>A go-to stop for travelers passing through Sayangan on the Baguio–Sagada route.</p>
+        <div class="biz-tags"><span class="tag">Filipino</span></div>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>M's Northern Restaurant</h3><span class="badge">Local Favorite</span></div>
+        <p>Home-style Cordilleran and Filipino dishes near the flower farm cluster.</p>
+        <div class="biz-tags"><span class="tag">Local Cuisine</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.78rem; opacity:0.55; margin-top:24px;">Hours and prices vary by season — confirm with the Tourist Information Office or the restaurant's Facebook page before visiting.</p>
+  </div>
+</section>
+
+<!-- ================= HOTELS & HOMESTAYS ================= -->
+<section id="stay" style="background:var(--mist-dim);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Where to Stay</div>
+      <h2>Hotels & Homestays</h2>
+      <p>Atok has no full-service hotels — lodging here means cabins, transient houses, and farm-stays, usually run by the same families who tend the flower farms.</p>
+    </div>
+    <div class="row-grid">
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Sunrise Cabin Travellers Inn</h3><span class="badge">Cabin</span></div>
+        <p>Near Northern Blossom Flower Farm — a favorite base for early sunrise trips.</p>
+        <div class="biz-tags"><span class="tag">Transient</span><span class="tag">Mountain View</span></div>
+        <a class="btn btn-outline" style="width:100%; text-align:center;" href="https://www.google.com/search?q=Sunrise+Cabin+Travellers+Inn+Atok+Benguet" target="_blank" rel="noopener">Search Availability</a>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Northern Blossom Transient Rooms</h3><span class="badge">Farm-Stay</span></div>
+        <p>On-site rooms and houses at Northern Blossom, Cattubo — wake up inside the flower fields.</p>
+        <div class="biz-tags"><span class="tag">Farm-Stay</span></div>
+        <a class="btn btn-outline" style="width:100%; text-align:center;" href="https://www.google.com/search?q=Northern+Blossom+Transient+Rooms+Atok+Benguet" target="_blank" rel="noopener">Search Availability</a>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Haight's Place Cabins</h3><span class="badge">Cabin</span></div>
+        <p>Barangay Paoay, right next to Sakura Park — ideal for catching the cherry blossoms at first light.</p>
+        <div class="biz-tags"><span class="tag">Cabin</span><span class="tag">Near Sakura Park</span></div>
+        <a class="btn btn-outline" style="width:100%; text-align:center;" href="https://www.google.com/search?q=Haight%27s+Place+Cabins+Atok+Benguet" target="_blank" rel="noopener">Search Availability</a>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Burton's Cabin & Yard</h3><span class="badge">Cabin</span></div>
+        <p>A quieter stay in the Atok town area, good for groups wanting a private yard.</p>
+        <div class="biz-tags"><span class="tag">Cabin</span><span class="tag">Groups</span></div>
+        <a class="btn btn-outline" style="width:100%; text-align:center;" href="https://www.google.com/search?q=Burton%27s+Cabin+and+Yard+Atok+Benguet" target="_blank" rel="noopener">Search Availability</a>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Isaac Transient & Ambiance Garden</h3><span class="badge">Transient</span></div>
+        <p>Transient house in the Atok town area with garden grounds for guests.</p>
+        <div class="biz-tags"><span class="tag">Transient House</span></div>
+        <a class="btn btn-outline" style="width:100%; text-align:center;" href="https://www.google.com/search?q=Isaac+Transient+Ambiance+Garden+Atok+Benguet" target="_blank" rel="noopener">Search Availability</a>
+      </div>
+      <div class="biz-card glass reveal">
+        <div class="biz-top"><h3>Beacon Hill Eco Park & Nature Lodge</h3><span class="badge">Eco Lodge</span></div>
+        <p>In neighboring Tublay — a common side-trip base with UK-inspired eco park grounds.</p>
+        <div class="biz-tags"><span class="tag">Eco Lodge</span><span class="tag">Nearby Tublay</span></div>
+        <a class="btn btn-outline" style="width:100%; text-align:center;" href="https://www.google.com/search?q=Beacon+Hill+Eco+Park+Nature+Lodge+Tublay+Benguet" target="_blank" rel="noopener">Search Availability</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAVEL GUIDE ================= -->
+<section class="guide" id="guide">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Plan Your Trip</div>
+      <h2>Travel Guide</h2>
+      <p>Everything for the logistics side — getting there, budgeting, weather, and what to pack.</p>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="route">Getting There</button>
+      <button class="tab-btn" data-tab="budget">Budget Calculator</button>
+      <button class="tab-btn" data-tab="weather">Weather</button>
+      <button class="tab-btn" data-tab="tips">Tips & Packing</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-route">
+      <div class="route-grid">
+        <div class="route-card">
+          <h4>From Manila</h4>
+          <p>Take a bus from Cubao or Pasay to Baguio City (about 5–6 hrs), then transfer to a Baguio–Bontoc or Baguio–Sagada bus and alight at Atok along the Halsema Highway.</p>
+        </div>
+        <div class="route-card">
+          <h4>From Baguio City</h4>
+          <p>Around 2–3 hours by private vehicle or public bus/van via the Halsema Highway (Baguio–La Trinidad–Bontoc Road). Buses to Bontoc/Sagada depart from the terminal near Slaughterhouse Road.</p>
+        </div>
+        <div class="route-card">
+          <h4>From La Trinidad</h4>
+          <p>Follow the same Halsema Highway route north — roughly the same travel time as from Baguio, with the road climbing steadily in elevation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-budget">
+      <div class="calc-box">
+        <div class="calc-row"><label for="calcDays">Days</label><input type="number" id="calcDays" value="2" min="1" max="14"></div>
+        <div class="calc-row"><label for="calcPax">Travelers</label><input type="number" id="calcPax" value="2" min="1" max="20"></div>
+        <div class="calc-row"><label for="calcStay">Accommodation (per night, per group)</label>
+          <select id="calcStay">
+            <option value="800">Budget cabin — ₱800</option>
+            <option value="1800">Mid-range cabin — ₱1,800</option>
+            <option value="3500">Whole-house rental — ₱3,500</option>
+          </select>
+        </div>
+        <div class="calc-row"><label for="calcFood">Food (per person, per day)</label><input type="number" id="calcFood" value="500" min="0"></div>
+        <div class="calc-row"><label for="calcAct">Entrance fees & activities (per person)</label><input type="number" id="calcAct" value="400" min="0"></div>
+        <div class="calc-total"><span>Estimated Total</span><span class="amt" id="calcOut">₱0</span></div>
+        <div class="calc-note">Ballpark estimate only — excludes transport to/from Baguio and does not reflect real-time prices. Confirm current rates with each establishment.</div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-weather">
+      <div class="weather-box">
+        <svg class="weather-icon" viewBox="0 0 24 24"><path d="M6 16a4 4 0 010-8 5 5 0 019.6-1.5A4.5 4.5 0 0118.5 16H6z"/></svg>
+        <div>
+          <div class="weather-temp" id="weatherTemp">—°C</div>
+          <div id="weatherDesc" style="opacity:0.75; font-size:0.9rem;">Loading current conditions…</div>
+          <div style="font-size:0.72rem; opacity:0.5; margin-top:6px;">Live data for Atok, Benguet · Source: Open-Meteo</div>
+        </div>
+      </div>
+      <div style="margin-top:34px;">
+        <h4 style="font-size:0.9rem; color:var(--gold); margin-bottom:16px;">Best Time to Visit — Monthly Guide</h4>
+        <div class="month-grid">
+          <div class="month-cell"><div class="m">Jan</div><div class="d">Cold, clear</div></div>
+          <div class="month-cell peak"><div class="m">Feb</div><div class="d">Sakura season</div></div>
+          <div class="month-cell peak"><div class="m">Mar</div><div class="d">Sakura + flowers</div></div>
+          <div class="month-cell"><div class="m">Apr</div><div class="d">Dry, warm days</div></div>
+          <div class="month-cell"><div class="m">May</div><div class="d">Dry season ends</div></div>
+          <div class="month-cell"><div class="m">Jun</div><div class="d">Rains begin</div></div>
+          <div class="month-cell"><div class="m">Jul</div><div class="d">Wet, foggy</div></div>
+          <div class="month-cell"><div class="m">Aug</div><div class="d">Wet season</div></div>
+          <div class="month-cell"><div class="m">Sep</div><div class="d">Rains taper</div></div>
+          <div class="month-cell"><div class="m">Oct</div><div class="d">Clearing skies</div></div>
+          <div class="month-cell"><div class="m">Nov</div><div class="d">Cool, Adivay Fest</div></div>
+          <div class="month-cell"><div class="m">Dec</div><div class="d">Coldest, clear</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-tips">
+      <div class="tip-list">
+        <div class="tcard">
+          <h4>Local Culture</h4>
+          <p>Atok's communities are largely Ibaloi and Kankanaey. Ask before photographing people or private farms, and follow the "No Guide, No Tour" policy at guided attractions.</p>
+        </div>
+        <div class="tcard">
+          <h4>Packing Checklist</h4>
+          <p>Warm jacket, light gloves, closed shoes, sunblock (UV is strong at altitude despite the cold), cash, and a power bank — signal can be patchy along the highway.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<section id="map-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Find Your Way</div>
+      <h2>Interactive Map</h2>
+      <p>Locate Atok along the Halsema Highway relative to Baguio City and the surrounding Cordillera towns.</p>
+    </div>
+    <div class="map-frame reveal">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=Atok,+Benguet,+Philippines&output=embed" allowfullscreen title="Map of Atok, Benguet"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" style="background:var(--mist-dim);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">In Pictures</div>
+      <h2>Gallery</h2>
+      <p>Click any photo for a closer look.</p>
+    </div>
+    <div class="masonry" id="galleryGrid">
+      <figure data-cap="Northern Blossom Flower Farm"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Northern_Blossom_Flower_Farm,_Atok,_Benguet.jpg" alt="Northern Blossom Flower Farm"></figure>
+      <figure data-cap="Mount Timbak, 2,717m"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Timbak_(Kabayan,_Benguet;_12-03-2022).jpg" alt="Mount Timbak"></figure>
+      <figure data-cap="Halsema Highway, Sayangan"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halsema_Highway,_Sayangan,_Atok,_Benguet.jpg" alt="Halsema Highway"></figure>
+      <figure data-cap="Sunset over Atok"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_atok.JPG" alt="Sunset over Atok"></figure>
+      <figure data-cap="Natumpukan Half Tunnel"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halsema_Highway_Atok_Half-tunnel_(Atok,_Benguet;_12-03-2022).jpg" alt="Half Tunnel"></figure>
+      <figure data-cap="Highest Point marker"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Halsema_Highway_Highest_Point_marker_(Atok,_Benguet;_12-03-2022).jpg" alt="Highest Point marker"></figure>
+      <figure data-cap="Flowers in bloom, Atok"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shots_at_Northern_Blossom_Flower_Farm_in_Atok,_Benguet_17.jpg" alt="Flowers in Atok"></figure>
+      <figure data-cap="Sayangan Church"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sayangan_Church,_Atok,_Benguet,_June_2023.jpg" alt="Sayangan Church"></figure>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<section id="events">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">On the Calendar</div>
+      <h2>Local Events</h2>
+      <p>Time your visit around Atok and Benguet's biggest gatherings.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card glass reveal">
+        <div class="event-when">March – April</div>
+        <h3>Atok Fun Trek</h3>
+        <p>A multi-day hike through one of Benguet's coolest municipalities, drawing trekkers from across the region.</p>
+      </div>
+      <div class="event-card glass reveal">
+        <div class="event-when">Harvest Season</div>
+        <h3>Atok Harvest Festival</h3>
+        <p>A celebration of the town's agricultural abundance — cultural performances, local delicacies, and farm activities.</p>
+      </div>
+      <div class="event-card glass reveal">
+        <div class="event-when">November</div>
+        <h3>Adivay Festival</h3>
+        <p>Benguet's province-wide culture and agri-trade festival, uniting all 13 towns including Atok in weeks of performances and fairs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SENTIMENT ================= -->
+<section style="background:var(--mist-dim);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Traveler Sentiment</div>
+      <h2>What People Notice</h2>
+      <p>Common impressions summarized from public travel write-ups about Atok.</p>
+    </div>
+    <div class="sentiment-grid">
+      <div class="sentiment-card glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Visitors consistently mention how much colder and quieter Atok feels compared to Baguio — a welcome contrast for a day trip."</p>
+        <div class="sentiment-src">— summarized from Cordillera travel blogs</div>
+      </div>
+      <div class="sentiment-card glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The flower farms and Sakura Park are frequently described as feeling unexpectedly out of place in the tropics — in a good way."</p>
+        <div class="sentiment-src">— summarized from Cordillera travel blogs</div>
+      </div>
+      <div class="sentiment-card glass reveal">
+        <div class="stars">★★★★☆</div>
+        <p>"First-time visitors are often reminded to book lodging early during flower and cherry blossom season, since rooms are limited."</p>
+        <div class="sentiment-src">— summarized from Cordillera travel blogs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLOG ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">From the Journal</div>
+      <h2>Travel Guides & Stories</h2>
+      <p>Ideas for your own Atok write-up — swap in your team's articles here.</p>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card glass reveal">
+        <div class="blog-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shots_at_Northern_Blossom_Flower_Farm_in_Atok,_Benguet_17.jpg" alt="Flower farm"></div>
+        <div class="blog-body"><span class="cat">Itinerary</span><h3>Top 10 Places to Visit in Atok</h3><p>A first-timer's route through the flower farms, viewpoints, and quiet trails.</p></div>
+      </article>
+      <article class="blog-card glass reveal">
+        <div class="blog-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Timbak_(Kabayan,_Benguet;_12-03-2022).jpg" alt="Mount Timbak"></div>
+        <div class="blog-body"><span class="cat">Hiking</span><h3>A Beginner's Guide to Mount Timbak</h3><p>What to expect on the trail to Luzon's third-highest peak.</p></div>
+      </article>
+      <article class="blog-card glass reveal">
+        <div class="blog-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_atok.JPG" alt="Sunset in Atok"></div>
+        <div class="blog-body"><span class="cat">Weekend Trip</span><h3>A Two-Day Weekend Itinerary</h3><p>How to pace an overnight escape from Baguio without rushing.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="background:var(--mist-dim);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get in Touch</div>
+      <h2>Contact & Plan Your Trip</h2>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form glass reveal" style="padding:30px;" onsubmit="event.preventDefault(); this.querySelector('.form-status').textContent='Thanks — this is a demo form, connect it to your email or CRM to receive messages.';">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea placeholder="How can we help?" required></textarea>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+        <div class="form-status" style="font-size:0.8rem; opacity:0.7;"></div>
+      </form>
+      <div class="contact-info reveal">
+        <div class="fact"><div class="fk">Tourism Office</div><div class="fv">Atok Municipal Tourism Office, Municipal Hall, Sayangan, Atok, Benguet</div></div>
+        <div class="fact"><div class="fk">Social</div><div class="fv">Atok Municipal Tourism on Facebook</div></div>
+        <div class="fact"><div class="fk">Emergency Hotline</div><div class="fv">911 (nationwide emergency)</div></div>
+        <div class="fact"><div class="fk">Philippine Red Cross</div><div class="fv">143</div></div>
+        <div class="fact"><div class="fk">Newsletter</div><div class="fv">Sign up for seasonal bloom updates and trip tips.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="nav-brand" style="color:#f2efe4; margin-bottom:14px;">
+        <svg width="24" height="24" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 2 L23 22 L3 22 Z" fill="#f2efe4"/><path d="M13 8 L19 22 L7 22 Z" fill="#e39aab"/></svg>
+        Explore Atok
+      </div>
+      <p style="font-size:0.85rem; max-width:280px; opacity:0.75;">A highland municipality in Benguet Province, Philippines — flower farms, mountain viewpoints, and cold-climate charm two hours north of Baguio.</p>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#stay">Hotels & Homestays</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Plan</h5>
+      <ul>
+        <li><a href="#guide">Travel Guide</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#map-section">Map</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Essentials</h5>
+      <ul>
+        <li>Tourism Office: Municipal Hall, Sayangan</li>
+        <li>Emergency: 911</li>
+        <li>Red Cross: 143</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> Explore Atok — Highland Travel Guide. Unofficial fan-made resource.</div>
+    <div>Love the Philippines · Explore Responsibly</div>
+  </div>
+  <div class="photo-credits">
+    Photos via Wikimedia Commons, CC BY‑SA 4.0: Halsema Highway Highest Point marker, Halsema Highway Half‑tunnel, Mount Timbak, and Kabayan mountains from Halsema highest point — © Patrick Roque. Additional images (Northern Blossom Flower Farm, Halsema Highway Sayangan, Sayangan Church, Succulents in Atok, Sunset atok, Atok Municipal Hall) courtesy of Wikimedia Commons contributors. Full licenses at <a href="https://commons.wikimedia.org/wiki/Category:Atok,_Benguet" target="_blank" rel="noopener">commons.wikimedia.org</a>.
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Theme toggle */
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+});
+
+/* Hero slideshow */
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.slide-dots button');
+let cur = 0;
+function showSlide(i){
+  slides.forEach(s=>s.classList.remove('active'));
+  dots.forEach(d=>d.classList.remove('active'));
+  slides[i].classList.add('active');
+  dots[i].classList.add('active');
+  cur = i;
+}
+dots.forEach(d => d.addEventListener('click', () => showSlide(parseInt(d.dataset.i))));
+setInterval(() => showSlide((cur+1) % slides.length), 5500);
+
+/* Destination filters */
+const chips = document.querySelectorAll('#destFilters .chip');
+const destCards = document.querySelectorAll('#destGrid .dest-card');
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.filter;
+    destCards.forEach(card => {
+      const cats = card.dataset.cat.split(' ');
+      card.style.display = (f === 'all' || cats.includes(f)) ? '' : 'none';
+    });
+  });
+});
+
+/* Favorites (personal, persisted via artifact storage) */
+async function loadFavorites(){
+  try{
+    const res = await window.storage.get('atok-favorites', false);
+    return res ? JSON.parse(res.value) : [];
+  }catch(e){ return []; }
+}
+async function saveFavorites(list){
+  try{ await window.storage.set('atok-favorites', JSON.stringify(list), false); }catch(e){}
+}
+(async () => {
+  const favs = await loadFavorites();
+  document.querySelectorAll('.fav-btn').forEach(btn => {
+    if (favs.includes(btn.dataset.fav)) btn.classList.add('active');
+    btn.addEventListener('click', async () => {
+      let list = await loadFavorites();
+      const id = btn.dataset.fav;
+      if (list.includes(id)) { list = list.filter(x=>x!==id); btn.classList.remove('active'); }
+      else { list.push(id); btn.classList.add('active'); }
+      await saveFavorites(list);
+    });
+  });
+})();
+
+/* Travel guide tabs */
+const tabBtns = document.querySelectorAll('.tab-btn');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* Budget calculator */
+function recalcBudget(){
+  const days = parseFloat(document.getElementById('calcDays').value) || 0;
+  const pax = parseFloat(document.getElementById('calcPax').value) || 0;
+  const stay = parseFloat(document.getElementById('calcStay').value) || 0;
+  const food = parseFloat(document.getElementById('calcFood').value) || 0;
+  const act = parseFloat(document.getElementById('calcAct').value) || 0;
+  const total = (stay * days) + (food * pax * days) + (act * pax);
+  document.getElementById('calcOut').textContent = '₱' + total.toLocaleString('en-PH', {maximumFractionDigits:0});
+}
+['calcDays','calcPax','calcStay','calcFood','calcAct'].forEach(id => {
+  document.getElementById(id).addEventListener('input', recalcBudget);
+});
+recalcBudget();
+
+/* Live weather (Open-Meteo, no key required) */
+(async () => {
+  try{
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=16.58&longitude=120.79&current=temperature_2m,weather_code&timezone=Asia%2FManila');
+    const data = await r.json();
+    const t = Math.round(data.current.temperature_2m);
+    const code = data.current.weather_code;
+    const map = {0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Foggy',51:'Light drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',80:'Rain showers',95:'Thunderstorms'};
+    document.getElementById('weatherTemp').textContent = t + '°C';
+    document.getElementById('weatherDesc').textContent = (map[code] || 'Mountain weather') + ' in Atok right now';
+  }catch(e){
+    document.getElementById('weatherDesc').textContent = 'Live weather unavailable — check a forecast app before heading up.';
+  }
+})();
+
+/* Gallery lightbox */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCap = document.getElementById('lightboxCap');
+document.querySelectorAll('#galleryGrid figure').forEach(fig => {
+  fig.addEventListener('click', () => {
+    lightboxImg.src = fig.querySelector('img').src;
+    lightboxCap.textContent = fig.dataset.cap || '';
+    lightbox.classList.add('open');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+/* Scroll reveal */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Back to top */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('show', window.scrollY > 600);
+});
+toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+
+</body>
+</html>
